@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Thêm Công việc Mới</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #2c3e50; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+        input, select {
+            width: 100%; padding: 9px 12px; border: 1px solid #ccc;
+            border-radius: 5px; font-size: 14px; box-sizing: border-box;
+        }
+        input:focus, select:focus { border-color: #2c3e50; outline: none; }
+        .error { color: #e74c3c; font-size: 13px; margin-top: 4px; }
+        .btn-submit {
+            width: 100%; padding: 10px; background: #2c3e50; color: white;
+            border: none; border-radius: 5px; font-size: 15px; cursor: pointer;
+        }
+        .btn-submit:hover { background: #1a252f; }
+        .btn-back { display: inline-block; margin-bottom: 20px; color: #2c3e50; text-decoration: none; }
+        .btn-back:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<a th:href="@{/tasks}" class="btn-back">← Quay lại danh sách</a>
+<h1>➕ Thêm Công việc Mới</h1>
+
+<!--
+    Yêu cầu 3: Data Binding qua th:object + th:field
+    Yêu cầu 4: th:errors hiển thị lỗi màu đỏ, giữ dữ liệu đã nhập
+-->
+<form th:action="@{/tasks/new}" th:object="${taskItem}" method="post" novalidate>
+
+    <!-- ID -->
+    <div class="form-group">
+        <label for="id">Mã công việc</label>
+        <input type="text" id="id" th:field="*{id}" placeholder="VD: T005 (để trống sẽ tự sinh)"/>
+    </div>
+
+    <!-- Title -->
+    <div class="form-group">
+        <label for="title">Tên công việc <span style="color:red">*</span></label>
+        <input type="text" id="title" th:field="*{title}" placeholder="Nhập tên công việc (tối thiểu 5 ký tự)"/>
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <!-- Deadline -->
+    <div class="form-group">
+        <label for="deadline">Hạn hoàn thành <span style="color:red">*</span></label>
+        <input type="date" id="deadline" th:field="*{deadline}"/>
+        <div class="error" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
+    </div>
+
+    <!-- Priority -->
+    <div class="form-group">
+        <label for="priority">Mức độ ưu tiên <span style="color:red">*</span></label>
+        <select id="priority" th:field="*{priority}">
+            <option value="">-- Chọn mức độ --</option>
+            <option value="HIGH">HIGH - Cao</option>
+            <option value="MEDIUM">MEDIUM - Trung bình</option>
+            <option value="LOW">LOW - Thấp</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+    </div>
+
+    <button type="submit" class="btn-submit">Lưu công việc</button>
+</form>
+</body>
+</html>

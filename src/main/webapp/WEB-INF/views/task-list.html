@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Danh sách Công việc</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h1 { color: #2c3e50; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #2c3e50; color: white; padding: 10px 14px; text-align: left; }
+    td { padding: 10px 14px; border-bottom: 1px solid #ddd; }
+    tr:hover td { background: #f5f5f5; }
+    .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    .HIGH   { background: #fdecea; color: #c0392b; }
+    .MEDIUM { background: #fef9e7; color: #d68910; }
+    .LOW    { background: #eafaf1; color: #1e8449; }
+    .btn { display: inline-block; padding: 8px 18px; background: #2c3e50;
+      color: white; text-decoration: none; border-radius: 5px; margin-top: 16px; }
+    .btn:hover { background: #1a252f; }
+  </style>
+</head>
+<body>
+<h1>📋 Danh sách Công việc</h1>
+
+<a th:href="@{/tasks/new}" class="btn">+ Thêm công việc mới</a>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Tên công việc</th>
+    <th>Hạn hoàn thành</th>
+    <th>Mức độ ưu tiên</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="task : ${taskList}">
+    <td th:text="${task.id}">T001</td>
+    <td th:text="${task.title}">Tên công việc</td>
+    <td th:text="${#temporals.format(task.deadline, 'dd/MM/yyyy')}">01/01/2025</td>
+    <td>
+      <span class="badge" th:classappend="${task.priority}" th:text="${task.priority}">HIGH</span>
+    </td>
+  </tr>
+  <tr th:if="${taskList.isEmpty()}">
+    <td colspan="4" style="text-align:center; color:#999;">Chưa có công việc nào.</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>
